@@ -1,33 +1,38 @@
 #include <stdio.h>
+#include <math.h> // Biblioteka potrzebna do u¿ycia sta³ej M_PI
 
-
-double obliczObjetosc(double a, double b, double c) {
-    return a * b * c;
+// Funkcja obliczaj¹ca objêtoœæ walca
+double obliczObjetosc(double r, double h) {
+    // Wzór: V = pi * r^2 * h
+    return M_PI * r * r * h;
 }
 
 int main() {
-    double a, b, c;
+    double r, h;
     double wynik;
 
-    printf("=== Program obliczajacy objetosc prostopadloscianu ===\n\n");
+    printf("=== Program obliczajacy objetosc walca ===\n\n");
 
+    // Pobieranie promienia (r)
+    printf("Podaj promien podstawy (r): ");
+    if (scanf("%lf", &r) != 1) {
+        printf("Blad: to nie jest liczba!\n");
+        return 1;
+    }
 
-    printf("Podaj dlugosc boku a: ");
-    if (scanf("%lf", &a) != 1) { printf("Blad: to nie jest liczba!\n"); return 1; }
+    // Pobieranie wysokoœci (h)
+    printf("Podaj wysokosc walca (h): ");
+    if (scanf("%lf", &h) != 1) {
+        printf("Blad: to nie jest liczba!\n");
+        return 1;
+    }
 
-    printf("Podaj dlugosc boku b: ");
-    if (scanf("%lf", &b) != 1) { printf("Blad: to nie jest liczba!\n"); return 1; }
-
-    printf("Podaj dlugosc boku c: ");
-    if (scanf("%lf", &c) != 1) { printf("Blad: to nie jest liczba!\n"); return 1; }
-
-
-    if (a <= 0 || b <= 0 || c <= 0) {
+    // Sprawdzenie poprawnoœci danych (wymiary musz¹ byæ dodatnie)
+    if (r <= 0 || h <= 0) {
         printf("\nBlad: Wymiary musza byc wieksze od zera!\n");
     } else {
-
-        wynik = obliczObjetosc(a, b, c);
-        printf("\nObjetosc prostopadloscianu o wymiarach %.2lf x %.2lf x %.2lf wynosi: %.2lf\n", a, b, c, wynik);
+        wynik = obliczObjetosc(r, h);
+        printf("\nObjetosc walca o promieniu %.2lf i wysokosci %.2lf wynosi: %.2lf\n", r, h, wynik);
     }
 
     return 0;
